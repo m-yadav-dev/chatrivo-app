@@ -12,7 +12,6 @@ const BASE_URL =
 
 export const useAuthStore = create((set, get) => ({
   authUser: null,
-  isUserLoggedIn: false,
   isUserSignUp: false,
   isGuestLoggingIn: false,
   isCheckingAuth: false,
@@ -63,23 +62,6 @@ export const useAuthStore = create((set, get) => ({
       return false;
     } finally {
       set({ isUserSignUp: false });
-    }
-  },
-
-  logIn: async (credentials) => {
-    set({ isUserLoggedIn: true });
-    try {
-      const response = await axiosInstance.post("auth/login", credentials);
-      set({ authUser: response.data });
-      toast.success("Logged in successfully!");
-      get().connectSocket();
-    } catch (error) {
-      const errorMessage =
-        error.response?.data?.message || "An error occurred during log-in.";
-      toast.error(errorMessage);
-      console.error(`Error during log-in: ${errorMessage}`);
-    } finally {
-      set({ isUserLoggedIn: false });
     }
   },
 

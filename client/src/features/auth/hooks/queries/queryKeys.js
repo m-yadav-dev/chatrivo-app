@@ -1,5 +1,4 @@
-// queryKeys for login API
-export const loginKeys = {
-  all: ["login"],
-  user: () => [...loginKeys.all, "user"],
+export const authKeys = {
+  all: ["auth"],
+  check: () => [...authKeys.all, "check"],
 };

@@ -10,7 +10,7 @@ export const signUpApi = async (userData) => {
   return response.data;
 };
 
-export const loginApi = async (email, password) => {
+export const loginApi = async ({ email, password }) => {
   const response = await axiosInstance.post("auth/login", { email, password });
   return response.data;
 };
