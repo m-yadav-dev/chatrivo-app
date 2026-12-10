@@ -3,7 +3,6 @@ import { create } from "zustand";
 import { useAuthStore } from "./useAuthStore";
 import { toast } from "sonner";
 import { sendMessageApi, transcribeAudioMessageApi } from "@/features/chat/api/api.chat.js";
-import { socketService } from "@/services/socket.service";
 import { useChatUIStore } from "./useChatUIStore";
 
 export const useChatStore = create((set, get) => ({
@@ -127,24 +126,18 @@ export const useChatStore = create((set, get) => ({
     }
   },
 
-  // connect to socket server and listen for typing events
-
   setupMessageListener: () => {
-    const { selectedUser } = useChatUIStore.getState();
-    const socket = useAuthStore.getState().socket;
-    if (!socket || !selectedUser) return;
+    const { socket } = useAuthStore.getState();
+    if (!socket) return;
 
-    const cleanupListner = socketService.subscribeToNewMessages((newMessage) => {
-      const currentSelectedUser = useChatUIStore.getState().selectedUser
-      const isForCurrentUser = newMessage.senderId == currentSelectedUser._id || newMessage.receiverId === currentSelectedUser._id
-
-      if (isForCurrentUser) {
-        set((state) => ({
-          messages: [...state.messages, newMessage]
-        }))
+    const onMessage = (message) => {
+      const { selectedUser } = useChatUIStore.getState();
+      if (selectedUser && message.senderId === selectedUser._id) {
+        set((state) => ({ messages: [...state.messages, message] }));
       }
-    });
+    };
 
-    return cleanupListner;
-  }
+    socket.on("newMessage", onMessage);
+    return () => socket.off("newMessage", onMessage);
+  },
 }));

@@ -3,16 +3,14 @@ import ChatHeader from "../ChatHeader/ChatHeader";
 import ConversationMessages from "../ConversationMessages/ConversationMessages";
 import MessageInput from "../MessageInput/MessageInput";
 import { useChatStore } from "@/store/useChatStore";
+import { useAuthStore } from "@/store/useAuthStore";
 import MediaPreview from "../MessageInput/MediaPreview";
 import { useChatAttachments } from "../../hooks/useChatAttachments";
 import { AttachmentInputs, AttachmentMenu } from "./ChatAttachments";
 
 const ChatContainer = () => {
-  const {
-    disconnectFromSocketMessages,
-    connectToSocketMessages,
-    selectedUser,
-  } = useChatStore();
+  const setupMessageListener = useChatStore((state) => state.setupMessageListener);
+  const socket = useAuthStore((state) => state.socket);
 
   const [message, setMessage] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -34,9 +32,8 @@ const ChatContainer = () => {
   } = useChatAttachments();
 
   useEffect(() => {
-    connectToSocketMessages();
-    return () => disconnectFromSocketMessages();
-  }, [connectToSocketMessages, disconnectFromSocketMessages, selectedUser]);
+    if (socket) return setupMessageListener();
+  }, [setupMessageListener, socket]);
 
   useEffect(() => {
     setIsTyping(message.trim().length > 0);

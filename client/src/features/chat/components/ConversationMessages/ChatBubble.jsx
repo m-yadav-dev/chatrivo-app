@@ -5,12 +5,12 @@ import ImageMediaType from "../ConversationMessages/types/ImageMediaType";
 import DocumentMediaType from "../ConversationMessages/types/DocumentMediaType";
 import AudioMediaType from "../ConversationMessages/types/AudioMediaType";
 import { useAuthStore } from "@/store/useAuthStore";
-import { useChatStore } from "@/store/useChatStore";
+import { useChatUIStore } from "@/store/useChatUIStore";
 
 const ChatBubble = ({ isOwnMessage, message }) => {
   const { media, messageType, text, createdAt } = message;
   const { authUser } = useAuthStore();
-  const { selectedUser } = useChatStore();
+  const { selectedUser } = useChatUIStore();
 
   const senderName = isOwnMessage ? authUser?.fullName : selectedUser?.fullName;
   const senderImage = isOwnMessage
