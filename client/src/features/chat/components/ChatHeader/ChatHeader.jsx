@@ -1,10 +1,10 @@
 import React from "react";
 import UsersAvatar from "@/components/common/userAvatar";
-import { useChatStore } from "@/store/useChatStore";
+import { useChatUIStore } from "@/store/useChatUIStore";
 import { ArrowLeft, EllipsisVerticalIcon, Phone, Search } from "lucide-react";
 import { useAuthStore } from "@/store/useAuthStore";
 const ChatHeader = () => {
-  const { selectedUser, setSelectedUser } = useChatStore();
+  const { selectedUser, setSelectedUser } = useChatUIStore();
   const { fullName, profilePic } = selectedUser || {};
 
   const { onlineUsers } = useAuthStore();

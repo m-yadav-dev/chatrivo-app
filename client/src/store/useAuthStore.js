@@ -49,7 +49,8 @@ export const useAuthStore = create((set, get) => ({
   signUp: async (userData) => {
     set({ isUserSignUp: true });
     try {
-      await axiosInstance.post("auth/sign-up", userData);
+      const response = await axiosInstance.post("auth/sign-up", userData);
+      set({ authUser: response.data });
 
       toast.success("Account created successfully!");
       get().connectSocket();
@@ -104,9 +105,11 @@ export const useAuthStore = create((set, get) => ({
   connectSocket: () => {
     const { authUser, socket } = get();
 
-    if (!authUser || socket?.connected) return;
+    if (!authUser || socket) return;
 
     const socketConnection = io(BASE_URL, {
+      // Vercel external rewrites forward HTTP polling, without WebSocket upgrades.
+      ...(import.meta.env.PROD && BASE_URL === "/" ? { transports: ["polling"], addTrailingSlash: false } : {}),
       withCredentials: true,
       query: {
         userId: authUser._id,
@@ -129,6 +132,7 @@ export const useAuthStore = create((set, get) => ({
   disconnectSocket: () => {
     const { socket } = get();
 
-    if (socket?.connected) socket.disconnect();
+    socket?.disconnect();
+    set({ socket: null, onlineUsers: [] });
   },
 }));

@@ -1,3 +1,4 @@
+import { useChatUIStore } from "@/store/useChatUIStore";
 import React, { useEffect, useRef } from "react";
 import ChatBubble from "./ChatBubble";
 import { useChatStore } from "@/store/useChatStore";
@@ -9,8 +10,9 @@ const ConversationMessages = () => {
   const currentUserId = authUser?._id; // This should ideally come from your auth context or state
   const messageEndRef = useRef(null);
 
-  const { messages, getMessages, selectedUser, isMessagesLoading } =
+  const { messages, getMessages, isMessagesLoading } =
     useChatStore();
+  const { selectedUser } = useChatUIStore();
 
   useEffect(() => {
     if (!selectedUser?._id) {

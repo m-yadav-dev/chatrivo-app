@@ -1,3 +1,4 @@
+import { useChatUIStore } from "@/store/useChatUIStore";
 import { useChatStore } from "@/store/useChatStore";
 import { Paperclip } from "lucide-react";
 import WaveformChatInput from "./WaveformChatInput";
@@ -22,8 +23,8 @@ const MessageInput = ({
     isMessageSending,
     isAudioTranscribing,
     transcribeAudioMessage,
-    selectedUser,
   } = useChatStore();
+  const { selectedUser } = useChatUIStore();
 
   const handleSendMessage = async (event) => {
     event.preventDefault();
