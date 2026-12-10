@@ -109,7 +109,7 @@ export const useAuthStore = create((set, get) => ({
 
     const socketConnection = io(BASE_URL, {
       // Vercel external rewrites forward HTTP polling, without WebSocket upgrades.
-      ...(import.meta.env.PROD && BASE_URL === "/" ? { transports: ["polling"] } : {}),
+      ...(import.meta.env.PROD && BASE_URL === "/" ? { transports: ["polling"], addTrailingSlash: false } : {}),
       withCredentials: true,
       query: {
         userId: authUser._id,
