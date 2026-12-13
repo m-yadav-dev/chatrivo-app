@@ -43,6 +43,25 @@ const MessageInput = ({
     clearAttachmentSelection();
   };
 
+  const handleKeyDown = (event) => {
+    console.log("Key pressed:", event.key);
+
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !isRecording &&
+      !isAudioTranscribing &&
+      !isMessageSending
+    ) {
+      handleSendMessage(event);
+    }
+
+    if (event.key === "Shift" && event.key === "Enter") {
+      // Allow line breaks in the message input
+      return;
+    }
+  };
+
   const { handleStartRecording, handleStopRecording } = useAudioRecording({
     isRecording,
     setIsRecording,
@@ -96,7 +115,7 @@ const MessageInput = ({
             />
           </button>
 
-          {/* Textarea */}
+          {/* keyboard event listener for enter key to send message */}
           <textarea
             placeholder={
               isRecording
@@ -105,6 +124,7 @@ const MessageInput = ({
             }
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={handleKeyDown}
             disabled={isRecording}
             className={`flex-1 resize-none text-xs leading-relaxed placeholder:text-zinc-400 outline-none max-h-24 sm:text-sm md:text-base md:leading-relaxed transition-all duration-200 ${
               isRecording
